@@ -230,26 +230,73 @@
 
 # Lecture : Response Modals
 
-from fastapi import FastAPI
-from pydantic import BaseModel
+# from fastapi import FastAPI
+# from pydantic import BaseModel
+
+# app = FastAPI()
+
+# class User(BaseModel):
+#     name:str
+#     age:int
+#     password:str
+
+# class UserResponse(BaseModel):
+#     name:str
+#     age:int
+
+
+# @app.get("/user", response_model= UserResponse) 
+# def get_user():
+#     return{
+#         "name":"Mohit",
+#         "age":24,
+#         "passwords":"123456"
+#     }  
+
+
+
+
+# LECTURE = STATUS CODE AND RESPONSE
+
+from fastapi import FastAPI, status,HTTPException
 
 app = FastAPI()
 
-class User(BaseModel):
-    name:str
-    age:int
-    password:str
+@app.post("/create_user",status_code=status.HTTP_201_CREATED)
+def create_user():
+    return{
+        "message":"User Created"
+    }
 
-class UserResponse(BaseModel):
-    name:str
-    age:int
+ #custome response= ac to me
 
 
-@app.get("/user", response_model= UserResponse) 
+@app.get("/user")
 def get_user():
     return{
-        "name":"Mohit",
-        "age":24,
-        "passwords":"123456"
-    }  
+        "status":"Success",
+        "message":"User Fetched",
+        "data":{
+            "name":"Mohit",
+            "age":24
+        }
+    }
+
+
+    #error handling
+
+@app.get("/users/{user_id}")
+def get_user(user_id:int):
+    if user_id != 1:
+        raise HTTPException(
+         status_code=404,
+         details="User not found"
+        )
+            
+    return {
+    "id":1,
+    "name":"Mohit"
+     }
+
+
 
