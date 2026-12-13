@@ -258,45 +258,67 @@
 
 # LECTURE = STATUS CODE AND RESPONSE
 
-from fastapi import FastAPI, status,HTTPException
+# from fastapi import FastAPI, status,HTTPException
 
-app = FastAPI()
+# app = FastAPI()
 
-@app.post("/create_user",status_code=status.HTTP_201_CREATED)
-def create_user():
-    return{
-        "message":"User Created"
-    }
+# @app.post("/create_user",status_code=status.HTTP_201_CREATED)
+# def create_user():
+#     return{
+#         "message":"User Created"
+    # }
 
  #custome response= ac to me
 
 
-@app.get("/user")
-def get_user():
-    return{
-        "status":"Success",
-        "message":"User Fetched",
-        "data":{
-            "name":"Mohit",
-            "age":24
-        }
-    }
+# @app.get("/user")
+# def get_user():
+#     return{
+#         "status":"Success",
+#         "message":"User Fetched",
+#         "data":{
+#             "name":"Mohit",
+#             "age":24
+#         }
+#     }
 
 
     #error handling
 
+# @app.get("/users/{user_id}")
+# def get_user(user_id:int):
+#     if user_id != 1:
+#         raise HTTPException(
+#          status_code=404,
+#          details="User not found"
+#         )
+            
+#     return {
+#     "id":1,
+#     "name":"Mohit"
+#      }
+
+
+
+
+#lecture - exceptio handling
+
+
+from fastapi import FastAPI, HTTPException
+
+app = FastAPI()
+
 @app.get("/users/{user_id}")
 def get_user(user_id:int):
-    if user_id != 1:
+    if user_id !=1:
         raise HTTPException(
-         status_code=404,
-         details="User not found"
+            status_code = 404,
+            details= "User NOt Found"
         )
-            
-    return {
-    "id":1,
-    "name":"Mohit"
-     }
+    return{
+        "id":1,
+        "name":"Mohit"
+        }
 
 
 
