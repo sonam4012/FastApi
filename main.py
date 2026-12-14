@@ -304,20 +304,75 @@
 #lecture - exceptio handling
 
 
-from fastapi import FastAPI, HTTPException
+# from fastapi import FastAPI, HTTPException
+
+# app = FastAPI()
+
+# @app.get("/users/{user_id}")
+# def get_user(user_id:int):
+#     if user_id !=1:
+#         raise HTTPException(
+#             status_code = 404,
+#             details= "User NOt Found"
+#         )
+#     return{
+#         "id":1,
+#         "name":"Mohit"
+#         }
+
+
+
+#lecture = dependcy injection
+
+from fastapi import FastAPI, Depends,Header,HTTPException
 
 app = FastAPI()
 
-@app.get("/users/{user_id}")
-def get_user(user_id:int):
-    if user_id !=1:
-        raise HTTPException(
-            status_code = 404,
-            details= "User NOt Found"
-        )
-    return{
-        "id":1,
-        "name":"Mohit"
+# def common_logic():
+#     return { 
+#         "message":"Common Logic executed"
+#     }
+
+# @app.get("/home")
+# def home(data = Depends(common_logic)):
+#         return data
+
+
+ # example of resulable code
+
+# def get_current_user():
+#     return {
+#         "user":"Mohit"
+#     } 
+
+# @app.get("/profile")
+# def profile(user = Depends(get_current_user)):
+#     return user  
+
+# @app.get("/dashboard")
+# def dashboard(user = Depends(get_current_user)):
+#     return user  
+
+
+# THROUGH AUTH HOW TO HANLDE THE TOKEN BY DEPENDCY INJECTION
+
+
+def varify_token(token: str = Header(None)):
+    if token != "mysecrettoken":
+       raise HTTPException(
+        status_code=401,
+        detail="Unauthorized"
+    )
+    return {
+        "user": "Authorized User"
+    }
+
+
+@app.get("/secure-data")
+def secure_data(user = Depends(varify_token)):
+        return {
+            "message":"Secure data accessed",
+            "user":user
         }
 
 
